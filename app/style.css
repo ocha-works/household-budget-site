@@ -1,0 +1,239 @@
+/* あおぞら家計簿 — 画面の見た目
+   暖かい紙色の背景に、空色と緑を基調とした落ち着いた配色。 */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f7f5ef;
+  color: #22302a;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: #177a5b; }
+a:hover { color: #0f5c44; }
+
+#app { max-width: 1020px; margin: 0 auto; padding: 0 16px 48px; }
+
+/* ヘッダー */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 8px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #177a5b;
+  color: #fff8e6;
+  font-size: 26px;
+}
+.brand-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #22302a;
+  text-decoration: none;
+}
+.brand-sub { margin: 0; color: #7a7568; font-size: 13px; }
+
+.main-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.main-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #4c463c;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+.main-nav a:hover { background: #ece7db; }
+.main-nav a.active { background: #177a5b; color: #fff; }
+
+.page-head { margin: 8px 0 16px; border-bottom: 2px solid #177a5b; padding-bottom: 12px; }
+.page-head h1 { margin: 0; font-size: 26px; }
+.page-head p { margin: 4px 0 0; color: #7a7568; }
+
+.toolbar { display: flex; justify-content: flex-end; margin: 0 0 16px; }
+.month-picker { font-size: 14px; font-weight: bold; }
+
+/* カードとレイアウト */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.card {
+  background: #fffdf8;
+  border: 1px solid #e3ded2;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.grid-2 .card { margin-bottom: 0; }
+.card h2 { margin: 0 0 12px; font-size: 18px; }
+
+.stat-label { display: block; color: #7a7568; font-size: 13px; }
+.stat-value { display: block; font-size: 26px; margin: 4px 0; }
+.stat-note { color: #7a7568; font-size: 13px; }
+.stat-value.income { color: #177a5b; }
+.stat-value.expense { color: #c25a3a; }
+
+/* 進捗バー */
+.progress {
+  height: 10px;
+  background: #ece7db;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar { height: 100%; background: #177a5b; border-radius: 999px; }
+.progress.over .progress-bar { background: #c0392b; }
+
+/* 凡例とリスト */
+.legend { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; }
+.legend li { font-size: 14px; margin-bottom: 4px; }
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.budget-list { list-style: none; margin: 0; padding: 0; }
+.budget-list li { margin-bottom: 14px; }
+.budget-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+.budget-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.budget-edit label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.budget-edit input { width: 110px; margin-top: 0; }
+.remain { color: #177a5b; font-weight: bold; }
+.remain.over { color: #c0392b; }
+.more-link { margin: 12px 0 0; font-size: 14px; }
+
+.tx-list { list-style: none; margin: 0; padding: 0; }
+.tx-list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid #ece7db;
+}
+.tx-list li:last-child { border-bottom: none; }
+.tx-date { color: #7a7568; font-size: 14px; white-space: nowrap; }
+.tx-memo { flex: 1; }
+.tx-memo small { color: #7a7568; }
+.amount { font-weight: bold; white-space: nowrap; }
+.amount.income { color: #177a5b; }
+.amount.expense { color: #c25a3a; }
+
+/* フォーム */
+form label { display: block; margin-bottom: 12px; font-size: 14px; font-weight: bold; }
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+  border: 1px solid #cfc9b8;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  color: #22302a;
+}
+input:focus, select:focus { outline: 2px solid #177a5b; outline-offset: 1px; }
+.primary-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #177a5b;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.primary-button:hover { background: #0f5c44; }
+.form-error { color: #c0392b; font-size: 14px; min-height: 1.2em; }
+.delete-button {
+  padding: 4px 10px;
+  border: 1px solid #d8a49a;
+  border-radius: 999px;
+  background: #fff;
+  color: #c25a3a;
+  font-size: 13px;
+  cursor: pointer;
+}
+.delete-button:hover { background: #fbeeea; }
+.link-button {
+  border: none;
+  background: none;
+  color: #7a7568;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.reset-line { text-align: right; }
+.note { color: #7a7568; font-size: 14px; }
+
+/* 表 */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 9px 8px; border-bottom: 1px solid #ece7db; text-align: left; }
+th { color: #7a7568; font-size: 13px; }
+td.amount { text-align: right; }
+
+/* 目標 */
+.goal-card h2 { margin-bottom: 4px; }
+.goal-amounts { font-size: 15px; }
+.goal-amounts strong { font-size: 22px; }
+.goal-pct { color: #177a5b; font-weight: bold; margin-left: 6px; }
+.deposit-form { display: flex; gap: 8px; align-items: flex-end; margin-top: 14px; }
+.deposit-form label { flex: 1; margin-bottom: 0; }
+.deposit-form .primary-button { flex-shrink: 0; }
+
+/* グラフ */
+canvas { display: block; max-width: 100%; margin: 0 auto; }
+#bar-chart { width: 100%; }
+
+/* フッター */
+.site-footer {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  color: #7a7568;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* スマホ */
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .brand-name { font-size: 20px; }
+  .page-head h1 { font-size: 22px; }
+  .stat-value { font-size: 22px; }
+  .main-nav a { padding: 7px 10px; font-size: 13px; }
+  .deposit-form { flex-direction: column; align-items: stretch; }
+  .legend { columns: 1; }
+}
